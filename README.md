@@ -16,6 +16,7 @@ CloudWise recommends cloud service models, compares hosting costs and simulates 
 | Subject Code | 25VA302 |
 | Problem Statement | 2 – CloudWise |
 | Academic Session | 2026–27 |
+| Participation | Individual |
 
 ### About the Project
 
@@ -23,7 +24,17 @@ Choosing a suitable cloud service can be challenging for startups and small orga
 
 CloudWise helps users make informed decisions by analysing their workload and comparing different cloud hosting options.
 
-Users can enter their application requirements, estimate monthly expenses, understand resource utilisation and identify potential cost savings.
+Users can enter their application requirements, estimate monthly expenses, understand resource utilisation and identify potential cost savings before choosing a cloud infrastructure.
+
+The application also demonstrates how cloud elasticity, resource allocation and pay-as-you-go pricing influence the overall cost of running an application.
+
+### Objectives
+
+- Simplify the selection of cloud service and deployment models.
+- Compare the monthly cost of different hosting options.
+- Demonstrate the working of cloud elasticity and auto-scaling.
+- Identify unnecessary resource allocation and infrastructure expenditure.
+- Help users understand the financial difference between cloud and on-premise infrastructure.
 
 ### Key Features
 
@@ -33,11 +44,12 @@ Users can enter their application requirements, estimate monthly expenses, under
 - Interactive 24-hour traffic simulation.
 - Automatic scaling and resource utilisation analysis.
 - SLA breach detection.
-- Custom traffic patterns.
+- Custom hourly traffic patterns.
 - Cloud-based scenario storage.
 - Shareable scenario links.
 - Side-by-side scenario comparison.
 - Detailed recommendation rules.
+- REST API integration.
 
 ### Additional Features
 
@@ -48,6 +60,8 @@ Users can enter their application requirements, estimate monthly expenses, under
 - Input validation and error handling.
 - Responsive user interface.
 - Copper-brown colour theme.
+- Predefined workload templates.
+- Scenario reset functionality.
 
 ---
 
@@ -94,6 +108,8 @@ Required Instances =
 max(1, ceil(Requests per second / (Instance Capacity × 0.70)))
 ```
 
+The application maintains a minimum of one active instance, even when incoming traffic is zero.
+
 #### Monthly Storage Cost
 
 ```text
@@ -119,6 +135,8 @@ Total Daily Active Instance Hours × Hourly Rate × 30
 Reserved Compute Cost =
 Peak Instances × Hourly Rate × 720 × 0.60
 ```
+
+Reserved instances receive a 40% discount and are billed for the entire month.
 
 #### PaaS Cost
 
@@ -146,6 +164,21 @@ Number of Servers × ((240000 / 36) + 3000)
 Total Cost = Compute Cost + Storage Cost + Transfer Cost
 ```
 
+#### Over-provisioning Waste
+
+```text
+Unused Capacity (%) =
+((Fixed Instance Hours - Required Instance Hours)
+ / Fixed Instance Hours) × 100
+```
+
+#### Auto-scaling Savings
+
+```text
+Monthly Savings =
+Fixed Provisioning Cost - Auto-scaling Cost
+```
+
 ### Recommendation Rules
 
 | User Requirement | Recommendation |
@@ -160,6 +193,20 @@ Operating system control receives priority when multiple requirements are select
 
 The recommendation considers application requirements alongside pricing. The cheapest service may not always satisfy the user's requirements.
 
+All recommendation rules are explained within the **How We Decide** section of the application.
+
+### Workload Templates
+
+The application provides three predefined traffic patterns.
+
+| Template | Description |
+|---|---|
+| College ERP | Higher traffic during academic and working hours |
+| Food Delivery | Increased demand during lunch and dinner hours |
+| Steady Load | Constant traffic throughout the day |
+
+Users can also modify individual hourly traffic values to create custom workload scenarios.
+
 ### Example Workload
 
 The default College ERP scenario uses the following inputs.
@@ -171,6 +218,8 @@ The default College ERP scenario uses the following inputs.
 | Data transfer | 50 GB |
 | VM size | Small |
 | Peak traffic | 345 requests/sec |
+| OS-level control | No |
+| Campus data restriction | No |
 
 ### Calculated Monthly Costs
 
@@ -186,11 +235,19 @@ Recommended service model: **PaaS**
 
 Recommended deployment model: **Public Cloud**
 
+PaaS is recommended because the application requires a custom deployment without direct operating system management.
+
 ### Elasticity Simulation
 
 The application analyses traffic over 24 hours and calculates the number of instances required at each hour.
 
-New instances become available after a one-hour scale-up delay. Resources are released immediately when demand decreases.
+The simulation begins with the required capacity at midnight. New instances become available after a one-hour scale-up delay. Resources are released immediately when demand decreases.
+
+The simulation graph represents three different values.
+
+- **Needed Instances:** Number of instances required according to incoming traffic.
+- **Active Instances:** Number of instances currently available to handle traffic.
+- **Fixed Peak:** Maximum number of instances maintained throughout the day under fixed provisioning.
 
 An SLA breach occurs when incoming traffic exceeds the total processing capacity of active instances.
 
@@ -212,6 +269,8 @@ The calculated savings include periods during which demand exceeds available cap
 
 The break-even analysis compares the cumulative cost of cloud infrastructure and physical server ownership over 36 months.
 
+It considers the initial investment required for purchasing physical servers, monthly maintenance expenses and recurring cloud infrastructure costs.
+
 For the College ERP workload:
 
 | Infrastructure | Total Cost over 36 Months |
@@ -228,15 +287,25 @@ For this particular workload, cloud infrastructure remains more economical throu
 
 ### Architecture Diagram
 
-![CloudWise Architecture](architecture.png)
+![CloudWise Cloud Architecture](architecture.png)
+
+### Architecture Overview
+
+CloudWise follows a three-layer architecture consisting of a presentation layer, application layer and database layer.
+
+The frontend and backend are deployed together on Render. MongoDB Atlas provides persistent cloud storage for saved scenarios.
+
+The application uses HTTPS for communication between the browser and backend. The MongoDB Node.js driver establishes a secure TLS connection with MongoDB Atlas.
+
+GitHub is used for version control and deployment integration with Render.
 
 ### Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| Frontend | React.js | User interface |
+| Frontend | React.js | Interactive user interface |
 | Build Tool | Vite | Frontend development and production build |
-| Styling | CSS | Responsive design and themes |
+| Styling | CSS | Responsive design and theme management |
 | Backend | Node.js | Server-side execution |
 | Framework | Express.js | REST API development |
 | Database | MongoDB Atlas | Persistent cloud storage |
@@ -251,6 +320,43 @@ For this particular workload, cloud infrastructure remains more economical throu
 | CloudWise | SaaS | Users access the application through a browser without installing software. |
 | Render | PaaS | Provides a managed environment for deploying and running the application. |
 | MongoDB Atlas | DBaaS | Provides managed cloud database storage and remote data access. |
+
+### Presentation Layer
+
+The presentation layer is developed using React.js and CSS.
+
+It allows users to:
+
+- Enter workload requirements.
+- Select traffic patterns.
+- Modify hourly traffic values.
+- View service recommendations.
+- Compare infrastructure costs.
+- Analyse interactive graphs.
+- Save and compare scenarios.
+- Export estimation reports.
+
+### Application Layer
+
+The application layer uses Node.js and Express.js.
+
+It handles:
+
+- REST API requests.
+- Input validation.
+- Workload estimation.
+- Service model recommendations.
+- Database communication.
+- Scenario storage and retrieval.
+- Health monitoring through the `/health` endpoint.
+
+The frontend and backend share the same calculation logic through `estimate.js`, ensuring consistent estimation results.
+
+### Database Layer
+
+MongoDB Atlas is used to store workload scenarios in the cloud.
+
+The database remains independent of the application server, allowing saved data to persist across server restarts and redeployments.
 
 ### Working of the Application
 
@@ -299,7 +405,7 @@ Example document structure:
 
 The deployed application stores scenario data in MongoDB Atlas. The browser maintains a list of previously saved links for convenient access.
 
-Anyone with a valid scenario link can view the corresponding workload.
+Anyone with a valid scenario link can view the corresponding workload. Sample data should be used when creating shareable scenarios.
 
 ### Project Structure
 
@@ -313,6 +419,7 @@ Anyone with a valid scenario link can view the corresponding workload.
 | estimate.test.js | Automated test cases |
 | index.html | Application entry page |
 | package.json | Dependencies and project scripts |
+| package-lock.json | Dependency version management |
 | .env.example | Environment variable template |
 | .gitignore | Excludes sensitive and unnecessary files |
 | architecture.png | Cloud architecture diagram |
@@ -330,6 +437,7 @@ Anyone with a valid scenario link can view the corresponding workload.
 - Stateless backend architecture
 - RESTful web services
 - Cloud database management
+- Resource utilisation monitoring
 
 ### Security Measures
 
@@ -339,26 +447,35 @@ Anyone with a valid scenario link can view the corresponding workload.
 - User inputs are validated before processing.
 - Unique identifiers are generated for saved scenarios.
 - Database connection errors are handled without directly exposing credentials.
+- HTTPS is used for communication with the deployed application.
 
 ---
 
 ## 4. Proof of Zero Cost
 
-CloudWise uses the following free-tier services.
+CloudWise was developed and deployed using the approved free-tier cloud platforms provided in the hackathon guidelines.
 
-| Platform | Plan | Purpose | Cost |
+| Cloud Platform | Service Used | Plan | Cost |
 |---|---|---|---:|
-| Render | Free | Application hosting | ₹0 |
-| MongoDB Atlas | Free M0 | Cloud database | ₹0 |
-| GitHub | Free | Public repository | ₹0 |
+| Render | Frontend and Backend Hosting | Free | ₹0 |
+| MongoDB Atlas | Cloud Database | Free M0 | ₹0 |
+| GitHub | Source Code Management | Free | ₹0 |
 
-**Total deployment cost: ₹0**
+**Total Development and Deployment Cost: ₹0**
 
-All cloud pricing calculations displayed within the application are simulated using the ABES Cloud rate card.
+### Zero-Cost Declaration
 
-The application does not purchase or provision actual virtual machines.
+I confirm that no credit or debit card details were entered during the development and deployment of this project.
 
-The complete application is designed to operate using approved free-tier cloud services.
+No paid subscriptions, premium services or pay-as-you-go plans were activated.
+
+All infrastructure costs displayed within CloudWise are simulated using the fictional ABES Cloud rate card provided in the problem statement.
+
+No actual virtual machines were purchased or provisioned.
+
+The application uses free-tier cloud services for hosting, database management and source code storage.
+
+**Total project expenditure: ₹0**
 
 ---
 
@@ -396,21 +513,35 @@ Additional server instances could be provisioned when resource utilisation or re
 
 The application reuses a MongoDB client to avoid creating a new database connection for every request.
 
+Connection pooling reduces the overhead associated with repeatedly establishing database connections.
+
 #### 5. Caching
 
-Static frontend resources could be cached using a Content Delivery Network to reduce repeated requests to the backend.
+Static frontend resources could be cached using a Content Delivery Network (CDN) to reduce repeated requests to the backend and improve loading speed.
 
 #### 6. Stateless Architecture
 
 The deployed backend stores persistent scenario data in MongoDB Atlas. Multiple backend instances could therefore access the same stored data.
 
+This makes horizontal scaling easier because individual application servers do not need to maintain permanent user session data.
+
 #### 7. Client-Side Computation
 
 Live cost calculations and chart rendering are performed in the user's browser, reducing unnecessary backend requests.
 
+The backend is contacted when users save or retrieve scenarios or directly access the estimation API.
+
 #### 8. Monitoring
 
 CPU utilisation, memory consumption, response time and database connections could be monitored to identify performance issues and make scaling decisions.
+
+### Expected Benefits
+
+- Improved application availability.
+- Reduced response time.
+- Efficient resource utilisation.
+- Better handling of simultaneous requests.
+- Improved fault tolerance.
 
 These strategies describe how the application could be scaled beyond its current free-tier deployment. An 800-user load test has not been performed.
 
@@ -460,6 +591,15 @@ COMMIT_SHA=
 | COMMIT_SHA | Optional commit identifier |
 | RENDER_GIT_COMMIT | Commit identifier automatically supplied by Render |
 
+For MongoDB Atlas connectivity:
+
+1. Create a free MongoDB Atlas cluster.
+2. Create a database named `cloudwise`.
+3. Create a collection named `scenarios`.
+4. Configure a database user with the required permissions.
+5. Configure the IP access list.
+6. Add the connection string to the `.env` file.
+
 Database credentials are stored in environment variables and excluded from the GitHub repository using `.gitignore`.
 
 Local development supports SQLite when the MongoDB connection string is absent. The deployed application requires MongoDB Atlas.
@@ -482,11 +622,11 @@ npm test
 
 The automated tests cover:
 
-- Minimum instance requirements
-- Target utilisation calculations
-- Scale-up delay
-- Invalid input handling
-- Recommendation priority
+- Minimum instance requirements.
+- Target utilisation calculations.
+- Scale-up delay.
+- Invalid input handling.
+- Recommendation priority.
 
 ### Production Deployment
 
@@ -498,6 +638,17 @@ The automated tests cover:
 | Start Command | `npm start` |
 | Branch | main |
 | Database | MongoDB Atlas |
+
+### Deployment Process
+
+1. Source code is maintained in a public GitHub repository.
+2. The GitHub repository is connected to Render.
+3. Render installs the required dependencies.
+4. Vite generates the production frontend build.
+5. Express serves the frontend and REST API.
+6. Environment variables provide the MongoDB connection details.
+7. MongoDB Atlas stores the saved workload scenarios.
+8. The deployed application is accessible through a public HTTPS URL.
 
 ### REST API Endpoints
 
@@ -514,6 +665,10 @@ The automated tests cover:
 ```http
 GET /health
 ```
+
+Live endpoint:
+
+https://cloudwise-shreya.onrender.com/health
 
 Example response:
 
@@ -532,6 +687,12 @@ The commit identifier updates automatically with each successful GitHub-connecte
 
 ```http
 POST /api/estimate
+```
+
+Live endpoint:
+
+```text
+https://cloudwise-shreya.onrender.com/api/estimate
 ```
 
 Request body:
@@ -557,15 +718,15 @@ Request body:
 
 The API returns:
 
-- Recommended service model
-- Recommended deployment model
-- Explanation of the recommendation
-- Compute, storage and data transfer costs
-- Monthly cost comparison
-- Hourly instance requirements
-- Resource wastage percentage
-- Estimated savings
-- SLA breach hours
+- Recommended service model.
+- Recommended deployment model.
+- Explanation of the recommendation.
+- Compute, storage and data transfer costs.
+- Monthly cost comparison.
+- Hourly instance requirements.
+- Resource wastage percentage.
+- Estimated savings.
+- SLA breach hours.
 
 ### Save Scenario API
 
@@ -614,6 +775,25 @@ The application handles invalid inputs such as:
 - Incorrect traffic array lengths.
 - Invalid virtual machine sizes.
 
+### Testing
+
+The following scenarios were used to verify the application functionality.
+
+| Test Case | Expected Result |
+|---|---|
+| OS-level control enabled | IaaS recommendation |
+| Campus-only data enabled | Private Cloud recommendation |
+| Ready-made application selected without OS control | SaaS recommendation |
+| 100 GB storage | ₹200 monthly storage cost |
+| 50 GB outgoing data | ₹250 monthly transfer cost |
+| 500 SaaS users | ₹75,000 subscription cost |
+| College ERP traffic with Small VM | 5 peak instances |
+| Zero incoming traffic | Minimum one instance |
+| Invalid user count | Validation error |
+| Save scenario | Unique scenario identifier |
+| Retrieve scenario | Previously saved workload |
+| Compare scenarios | Side-by-side comparison |
+
 ---
 
 ## 7. Important Links
@@ -630,7 +810,11 @@ The application handles invalid inputs such as:
 
 No login credentials are required. The application is publicly accessible for evaluation.
 
-The free hosting service may take some time to respond after a period of inactivity.
+Users can directly access the estimator, enter workload details, save scenarios and compare results.
+
+### Hosting Note
+
+The application is deployed using Render's free hosting service. The server may take some time to respond after a period of inactivity.
 
 ---
 
@@ -640,9 +824,19 @@ CloudWise is my individual project for the Fundamental Cloud Computing Hackathon
 
 ### AI Tools Used
 
-- **ChatGPT (6.3 Astra Medium)** – Used for assistance with application design, code generation, calculation logic, debugging, testing, deployment guidance and documentation.
+**ChatGPT (6.3 Astra Medium)** was used for assistance with:
 
-I configured MongoDB Atlas, managed the GitHub repository, deployed the application on Render and tested the application through different workload scenarios.
+- Understanding the problem statement.
+- Application design and development.
+- Code generation and debugging.
+- Cloud cost calculation logic.
+- Database connectivity.
+- Deployment guidance and troubleshooting.
+- Testing and documentation.
+
+I configured MongoDB Atlas, managed the GitHub repository, deployed the application on Render and tested the application using different workload scenarios.
+
+The project helped me gain practical experience in cloud deployment, database management, REST APIs, resource allocation, cloud economics and application scalability.
 
 ---
 
