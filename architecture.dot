@@ -1,0 +1,10 @@
+digraph stages {
+graph [bgcolor="white",pad=.35,nodesep=.45,ranksep=.55]
+node [shape=box style="rounded,filled" color="#dad8fb" fillcolor="#f0efff" fontname="Helvetica" fontsize=15 margin=".26,.16" fontcolor="#25204d"]
+edge [color="#5448aa" fontname="Helvetica" fontsize=12 fontcolor="#443779" dir=both]
+browser [label="Browser  •  React + Chart.js\nInputs, estimates, charts and PDF"]
+server [label="Render  •  Express on Node.js (PaaS)\nStatic UI, /health and REST API" fillcolor="#30296c" fontcolor=white]
+db [label="MongoDB Atlas  •  Managed database\nScenario IDs and workload inputs" fillcolor="#e4f6f1" color="#a7dfcf"]
+browser -> server [label="    HTTPS   /   JSON"]
+server -> db [label="    MongoDB driver   /   TLS"]
+}

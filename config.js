@@ -1,0 +1,17 @@
+export const rates = {
+  target: 0.7,
+  minimum: 1,
+  delay: 1,
+  days: 30,
+  Small: { capacity: 100, hourly: 4 },
+  Medium: { capacity: 200, hourly: 8 },
+  Large: { capacity: 400, hourly: 16 },
+  discount: 0.4,
+  PaaS: { capacity: 150, hourly: 6 },
+  subscription: 150,
+  server: 240000,
+  months: 36,
+  upkeep: 3000,
+  storage: 2,
+  transfer: 5,
+};

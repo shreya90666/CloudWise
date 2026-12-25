@@ -1,0 +1,23 @@
+{
+  "name": "cloudwise",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && node server.js",
+    "build": "vite build",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "chart.js": "^4.6.3",
+    "express": "^5.3.0",
+    "lucide-react": "^0.468.0",
+    "mongodb": "^6.22.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  }
+}
