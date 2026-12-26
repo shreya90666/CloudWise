@@ -1,6 +1,6 @@
 # CloudWise – Cloud Service Model and Cost Advisor
 
-[Live Website](https://cloudwise-shreya.onrender.com/) | [Health Endpoint](https://cloudwise-shreya.onrender.com/health) | [Architecture Diagram](architecture.png)
+[Live Website](https://cloudwise-shreya.onrender.com/) | [Health Endpoint](https://cloudwise-shreya.onrender.com/health) | [Architecture Diagram](architecture.png) | [Demo Video](https://drive.google.com/file/d/1mXNOSBKvU5peyIwo9Mt_qeYoeSX0a87C/view?usp=sharing)
 
 ## 1. Project Overview
 
@@ -42,7 +42,7 @@ The application also demonstrates how cloud elasticity, resource allocation and 
 - Public and Private Cloud recommendations.
 - Monthly cost comparison across five hosting options.
 - Interactive 24-hour traffic simulation.
-- Automatic scaling and resource utilisation analysis.
+- Simulated automatic scaling and resource utilisation analysis.
 - SLA breach detection.
 - Custom hourly traffic patterns.
 - Cloud-based scenario storage.
@@ -67,7 +67,7 @@ The application also demonstrates how cloud elasticity, resource allocation and 
 
 ## 2. System Parameters
 
-All pricing and configuration parameters are maintained in [config.js](config.js).
+All pricing and calculation parameters are maintained in [config.js](config.js).
 
 The application follows the fictional ABES Cloud rate card provided in the problem statement.
 
@@ -80,7 +80,7 @@ The application follows the fictional ABES Cloud rate card provided in the probl
 | IaaS Large | 8 vCPU, 16 GB RAM | ₹16/hour | 400 req/s |
 | Reserved IaaS | Any VM size | 40% discount | Same as selected VM |
 | PaaS | Application instance | ₹6/hour | 150 req/s |
-| SaaS | Subscription | ₹150/user/month | Unlimited |
+| SaaS | Subscription | ₹150/user/month | Not modelled |
 | On-premise | Large VM equivalent | ₹2,40,000 upfront | 400 req/s |
 
 ### Additional Parameters
@@ -246,7 +246,7 @@ The simulation begins with the required capacity at midnight. New instances beco
 The simulation graph represents three different values.
 
 - **Needed Instances:** Number of instances required according to incoming traffic.
-- **Active Instances:** Number of instances currently available to handle traffic.
+- **Active Instances:** Number of instances currently available to handle traffic in the simulation.
 - **Fixed Peak:** Maximum number of instances maintained throughout the day under fixed provisioning.
 
 An SLA breach occurs when incoming traffic exceeds the total processing capacity of active instances.
@@ -348,7 +348,7 @@ It handles:
 - Service model recommendations.
 - Database communication.
 - Scenario storage and retrieval.
-- Health monitoring through the `/health` endpoint.
+- Deployment verification through the `/health` endpoint.
 
 The frontend and backend share the same calculation logic through `estimate.js`, ensuring consistent estimation results.
 
@@ -423,21 +423,23 @@ Anyone with a valid scenario link can view the corresponding workload. Sample da
 | .env.example | Environment variable template |
 | .gitignore | Excludes sensitive and unnecessary files |
 | architecture.png | Cloud architecture diagram |
+| architecture.dot | Architecture diagram source |
+| README.md | Project documentation |
 
-### Cloud Computing Concepts Implemented
+### Cloud Computing Concepts Demonstrated
 
-- On-demand self-service
-- Resource pooling through managed cloud infrastructure
-- Rapid elasticity simulation
-- Measured service
-- Pay-as-you-go pricing
-- Cloud economics
-- Virtual machine capacity planning
-- Service and deployment models
-- Stateless backend architecture
-- RESTful web services
-- Cloud database management
-- Resource utilisation monitoring
+- On-demand self-service.
+- Resource pooling through managed cloud infrastructure.
+- Rapid elasticity simulation.
+- Measured service.
+- Pay-as-you-go pricing.
+- Cloud economics.
+- Virtual machine capacity planning.
+- Service and deployment models.
+- Stateless backend architecture.
+- RESTful web services.
+- Cloud database management.
+- Simulated resource utilisation monitoring.
 
 ### Security Measures
 
@@ -453,7 +455,7 @@ Anyone with a valid scenario link can view the corresponding workload. Sample da
 
 ## 4. Proof of Zero Cost
 
-CloudWise was developed and deployed using the approved free-tier cloud platforms provided in the hackathon guidelines.
+CloudWise was developed and deployed using free-tier cloud platforms.
 
 | Cloud Platform | Service Used | Plan | Cost |
 |---|---|---|---:|
@@ -467,7 +469,7 @@ CloudWise was developed and deployed using the approved free-tier cloud platform
 
 I confirm that no credit or debit card details were entered during the development and deployment of this project.
 
-No paid subscriptions, premium services or pay-as-you-go plans were activated.
+No paid cloud subscriptions, premium cloud services or pay-as-you-go cloud plans were activated.
 
 All infrastructure costs displayed within CloudWise are simulated using the fictional ABES Cloud rate card provided in the problem statement.
 
@@ -475,7 +477,7 @@ No actual virtual machines were purchased or provisioned.
 
 The application uses free-tier cloud services for hosting, database management and source code storage.
 
-**Total project expenditure: ₹0**
+**Total project development and deployment expenditure: ₹0**
 
 ---
 
@@ -493,7 +495,9 @@ If 800 students access CloudWise simultaneously, the application may experience 
 | Network | Increased response time |
 | Free-tier hosting | Limited computing resources |
 
-The first likely bottleneck during simultaneous page loads would be the web service delivering frontend assets. During simultaneous scenario saves, database connections and backend request handling could become bottlenecks.
+The first likely bottleneck during simultaneous page loads would be the web service delivering frontend assets.
+
+During simultaneous scenario saves, database connections and backend request handling could become bottlenecks.
 
 ### Proposed Scaling Strategies
 
@@ -543,7 +547,7 @@ CPU utilisation, memory consumption, response time and database connections coul
 - Better handling of simultaneous requests.
 - Improved fault tolerance.
 
-These strategies describe how the application could be scaled beyond its current free-tier deployment. An 800-user load test has not been performed.
+These strategies describe how the application could be scaled beyond its current free-tier deployment. An 800-user load test has not been performed. Additional infrastructure may require paid cloud services, which are not currently activated.
 
 ---
 
@@ -681,7 +685,9 @@ Example response:
 }
 ```
 
-The commit identifier updates automatically with each successful GitHub-connected deployment.
+The commit identifier shown above is an example. The actual commit identifier updates automatically with each successful GitHub-connected deployment.
+
+The health endpoint provides the complete university roll number, problem statement number, deployment commit identifier and database information for evaluation.
 
 ### Estimate API
 
@@ -804,7 +810,27 @@ The following scenarios were used to verify the application functionality.
 | Health Endpoint | [Check Server Health](https://cloudwise-shreya.onrender.com/health) |
 | GitHub Repository | [CloudWise Repository](https://github.com/shreya90666/CloudWise) |
 | Architecture Diagram | [View Architecture](architecture.png) |
-| Demo Video | To be added |
+| Demo Video | [Watch Demo – 2 min 56 sec](https://drive.google.com/file/d/1mXNOSBKvU5peyIwo9Mt_qeYoeSX0a87C/view?usp=sharing) |
+
+### Demo Video
+
+The demonstration video covers:
+
+- Project introduction and objectives.
+- Workload configuration.
+- Cloud service and deployment recommendations.
+- Monthly infrastructure cost comparison.
+- Elasticity simulation and SLA breach detection.
+- Scenario saving and comparison.
+- Break-even analysis.
+- PDF report generation.
+- Technical architecture and cloud deployment.
+- Zero-cost deployment.
+- Health endpoint verification.
+
+**Video duration:** 2 minutes 56 seconds.
+
+[Watch or Download the CloudWise Demo Video](https://drive.google.com/file/d/1mXNOSBKvU5peyIwo9Mt_qeYoeSX0a87C/view?usp=sharing)
 
 ### Test Login Credentials
 
@@ -815,6 +841,8 @@ Users can directly access the estimator, enter workload details, save scenarios 
 ### Hosting Note
 
 The application is deployed using Render's free hosting service. The server may take some time to respond after a period of inactivity.
+
+Please allow the server to start before evaluating the application.
 
 ---
 
@@ -833,8 +861,11 @@ CloudWise is my individual project for the Fundamental Cloud Computing Hackathon
 - Database connectivity.
 - Deployment guidance and troubleshooting.
 - Testing and documentation.
+- Demo video editing and narration-to-screen synchronization.
 
 I configured MongoDB Atlas, managed the GitHub repository, deployed the application on Render and tested the application using different workload scenarios.
+
+The narration and original screen recordings used in the demonstration video were recorded by me.
 
 The project helped me gain practical experience in cloud deployment, database management, REST APIs, resource allocation, cloud economics and application scalability.
 
@@ -843,5 +874,9 @@ The project helped me gain practical experience in cloud deployment, database ma
 **Shreya Sawan**
 
 B.Tech – Computer Science and Engineering (Data Science)
+
+CSE-DS-A
+
+University Roll Number: 2500321540177
 
 ABES Engineering College, Ghaziabad
