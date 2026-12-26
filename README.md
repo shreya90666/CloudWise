@@ -861,11 +861,11 @@ CloudWise is my individual project for the Fundamental Cloud Computing Hackathon
 - Database connectivity.
 - Deployment guidance and troubleshooting.
 - Testing and documentation.
-- Demo video editing and narration-to-screen synchronization.
+
 
 I configured MongoDB Atlas, managed the GitHub repository, deployed the application on Render and tested the application using different workload scenarios.
 
-The narration and original screen recordings used in the demonstration video were recorded by me.
+**The narration and original screen recordings used in the demonstration video were recorded by me.**
 
 The project helped me gain practical experience in cloud deployment, database management, REST APIs, resource allocation, cloud economics and application scalability.
 
@@ -877,6 +877,6 @@ B.Tech – Computer Science and Engineering (Data Science)
 
 CSE-DS-A
 
-University Roll Number: 2500321540177
+**University Roll Number: 2500321540177**
 
 ABES Engineering College, Ghaziabad
